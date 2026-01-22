@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JS DOM Tabs with Content Divs</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav>
+      <img
+        src="https://cdn3.vectorstock.com/i/1000x1000/74/77/js-logo-monogram-emblem-style-with-crown-shape-vector-31117477.jpg"
+        alt="JS Logo"
+      />
+      <ul>
+        <li><a href="#" class="tab active" data-tab="todo">Todo List</a></li>
+        <li><a href="#" class="tab" data-tab="color">Color Picker</a></li>
+        <li><a href="#" class="tab" data-tab="slider">Slider</a></li>
+        <li><a href="#" class="tab" data-tab="note">Notes App</a></li>
+        <li><a href="#" class="tab" data-tab="gallery">Gallery App</a></li>
+         <li><a href="#" class="tab" data-tab="accordian">FAQ</a></li>
+      </ul>
+    </nav>
+
+    <!-- Content Areas -->
+    <div id="todo" class="tab-content active">
+      <div class="todo-container">
+        <h2>📝 To-Do List</h2>
+        <div class="input-group">
+          <input id="content" type="text" placeholder="Add a new task..." />
+          <button id="addBtn">Add</button>
+        </div>
+        <ul class="todo-list"></ul>
+      </div>
+    </div>
+
+    <div id="color" class="tab-content">
+      <div class="container" id="color-container">
+        <button
+          class="refresh-btn"
+          onclick="refreshColorPicker()"
+          style="margin-bottom: 10px;"
+        >
+          🔄 Refresh
+        </button>
+        <div class="overlay" id="overlay"></div>
+        <div class="toast" id="toast">Copied!</div>
+      </div>
+    </div>
+
+    <div id="slider" class="tab-content">
+      <div class="slider-container">
+        <div class="slider" id="slider-image">
+          <div class="slide">
+            <img src="https://picsum.photos/1300/1500?random=1" alt="Image 1" />
+          </div>
+          <div class="slide">
+            <img src="https://picsum.photos/1300/1500?random=10" alt="Image 2" />
+          </div>
+          <div class="slide">
+            <img src="https://picsum.photos/1300/1500?random=3" alt="Image 3" />
+          </div>
+          <div class="slide">
+            <img src="https://picsum.photos/1300/1500?random=4" alt="Image 4" />
+          </div>
+          <div class="slide">
+            <img src="https://picsum.photos/1300/1500?random=5" alt="Image 5" />
+          </div>
+          <div class="slide">
+            <img src="https://picsum.photos/1300/1500?random=8" alt="Image 6" />
+          </div>
+          <div class="slide">
+            <img src="https://picsum.photos/1300/1500?random=7" alt="Image 7" />
+          </div>
+        </div>
+        <div class="nav-buttons">
+          <button onclick="moveSlide(-1)">⬆</button>
+          <button onclick="moveSlide(1)">⬇</button>
+        </div>
+      </div>
+    </div>
+    <div id="note" class="tab-content">
+      <div class="note-section">
+        <div class="note-heading">
+          <h1>📝 My Notes</h1>
+          <button class="add-btn">Add Note</button>
+        </div>
+
+        <div class="notes-container"></div>
+      </div>
+    </div>
+    <div id="gallery" class="tab-content">
+      <div class="gallerycontainer ">
+        <div class="galleryoverlay"><button>X</button></div>
+      </div>
+    </div>
+     <div id="accordian" class="tab-content">
+      <div class="accordion">
+     <div class="accordion-item">
+      <div class="accordion-header">
+        <h3>What is a To-Do List app?</h3>
+        <span class="icon">▼</span>
+      </div>
+      <div class="accordion-body">
+        <p>A To-Do List app helps users keep track of tasks, mark them as complete, and manage their daily activities efficiently.</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">
+        <h3>What features should a good To-Do List app include?</h3>
+        <span class="icon">▼</span>
+      </div>
+      <div class="accordion-body">
+        <p>Add/edit/delete tasks, mark as completed, set due dates, and optionally sync with storage or cloud.</p>
+      </div>
+    </div>
+
+    <!-- Color Picker -->
+    <div class="accordion-item">
+      <div class="accordion-header">
+        <h3>What does a Color Picker do?</h3>
+        <span class="icon">▼</span>
+      </div>
+      <div class="accordion-body">
+        <p>It allows users to choose colors visually, usually providing RGB, HEX, or HSL formats.</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">
+        <h3>Can I copy the color value directly?</h3>
+        <span class="icon">▼</span>
+      </div>
+      <div class="accordion-body">
+        <p>Yes, most color pickers support copying the selected color value to the clipboard.</p>
+      </div>
+    </div>
+
+    <!-- Accordion -->
+    <div class="accordion-item">
+      <div class="accordion-header">
+        <h3>What is an accordion UI?</h3>
+        <span class="icon">▼</span>
+      </div>
+      <div class="accordion-body">
+        <p>It's a UI pattern that shows and hides sections of content when their headers are clicked.</p>
+      </div>
+    </div>
+   
+
+    <!-- Slider -->
+    <div class="accordion-item">
+      <div class="accordion-header">
+        <h3>What is a slider used for in web apps?</h3>
+        <span class="icon">▼</span>
+      </div>
+      <div class="accordion-body">
+        <p>Sliders display images or content in a swipeable/scrollable area, often used in galleries and showcases.</p>
+      </div>
+    </div>
+   
+    <!-- Notes App -->
+    <div class="accordion-item">
+      <div class="accordion-header">
+        <h3>What does a Notes app do?</h3>
+        <span class="icon">▼</span>
+      </div>
+      <div class="accordion-body">
+        <p>A Notes app allows users to quickly jot down, save, and organize short text notes.</p>
+      </div>
+    </div>
+   
+
+    <!-- Image Gallery -->
+    <div class="accordion-item">
+      <div class="accordion-header">
+        <h3>What is an image gallery?</h3>
+        <span class="icon">▼</span>
+      </div>
+      <div class="accordion-body">
+        <p>An image gallery displays a collection of photos or thumbnails in a grid or slider format.</p>
+      </div>
+    </div>
+    <div class="accordion-item">
+      <div class="accordion-header">
+        <h3>Can I make images open in fullscreen or a popup?</h3>
+        <span class="icon">▼</span>
+      </div>
+      <div class="accordion-body">
+        <p>Yes, using lightbox libraries or custom modals, images can expand when clicked.</p>
+      </div>
+    </div>
+  </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
